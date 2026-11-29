@@ -51,4 +51,4 @@ USER 1001
 EXPOSE 6001
 
 # Definir el comando de inicio del servidor Express
-CMD [ "npm", "start" ]
+CMD [ "node", "server.js" ]

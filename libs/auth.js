@@ -9,6 +9,8 @@ const users = require("./users");
 const WebAppStrategy = appID.WebAppStrategy;
 const CALLBACK_URL = "/ibm/cloud/appid/callback";
 
+const SESSION_SECRET_MIN_LENGTH = 32;
+
 // Middleware: usuario autenticado via App ID para vistas/rutas protegidas
 const requireAppIdLogin = passport.authenticate(WebAppStrategy.STRATEGY_NAME, { keepSessionInfo: true });
 
@@ -24,6 +26,14 @@ function requireAuth(req, res, next) {
  * Configura la sesion, passport, la estrategia App ID y los endpoints de autenticacion
  */
 function setupAuth(app, serviceUri) {
+	// Obligatorio: sin un secreto fuerte las cookies de sesion pueden falsificarse.
+	const sessionSecret = process.env.SESSION_SECRET || "";
+	if (sessionSecret.trim().length < SESSION_SECRET_MIN_LENGTH) {
+		throw new Error(
+			`SESSION_SECRET is required and must be at least ${SESSION_SECRET_MIN_LENGTH} characters long (not set, empty or too short). Refusing to start.`
+		);
+	}
+
 	const env = process.env.NODE_ENV || "dev";
 	const isProduction = env === "production";
 	const forceHttps = process.env.FORCE_HTTPS === "true" || isProduction;
@@ -31,7 +41,7 @@ function setupAuth(app, serviceUri) {
 	// Configurar la sesion de la aplicacion
 	app.use(
 		session({
-			secret: process.env.SESSION_SECRET || "coope-session-secret-key",
+			secret: sessionSecret,
 			resave: true,
 			saveUninitialized: true,
 			proxy: true,
