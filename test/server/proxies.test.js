@@ -156,7 +156,7 @@ for (const collection of ['vwsociosibm', 'vwsocioskyndryl', 'vwsociosexempleados
 	});
 }
 
-for (const [method, splat] of [['POST', ['coopesocios']], ['PUT', ['coopesocios', '1']], ['DELETE', ['coopesocios', '1']]]) {
+for (const [method, splat] of [['POST', ['coopesocios']], ['PUT', ['coopesocios', '1']], ['PATCH', ['coopesocios', '1']], ['DELETE', ['coopesocios', '1']]]) {
 	test(`dataApi: socio NO admin no puede ${method} coopesocios`, async () => {
 		const res = givenRes();
 		await handleDataApiProxy(givenReq({ method, splat, email: 'socio@ibm.com', body: { isadmin: true } }), res);

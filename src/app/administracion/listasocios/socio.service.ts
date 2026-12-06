@@ -80,7 +80,8 @@ export class SocioService {
 
 			}
 		}); */
-		this.db2Service.updateSocio(socio.uuid.trim(), socio).subscribe((response: any) => {
+		const { uuid, ...changes } = socio;
+		this.db2Service.patchSocio(uuid.trim(), changes).subscribe((response: any) => {
 // 			console.log('socio updated');
 			// this.redirectTo('/administracion/listasocios');
 		});
