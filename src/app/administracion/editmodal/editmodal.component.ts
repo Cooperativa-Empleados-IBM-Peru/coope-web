@@ -35,7 +35,7 @@ const MAIN_FIELDS: SocioField[] = [
 	{ key: 'emailempleado2', label: 'Email 2', maxLength: 70 }
 ];
 
-// Datos personales (V11, sincronizados desde S400)
+// Datos personales (V11, sincronizados desde AS400)
 const PERSONAL_FIELDS: SocioField[] = [
 	{ key: 'tipdid', label: 'Tipo de documento', maxLength: 1 },
 	{ key: 'docide', label: 'Documento de identidad', maxLength: 11 },
