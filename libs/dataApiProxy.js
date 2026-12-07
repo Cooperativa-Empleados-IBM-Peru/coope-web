@@ -36,13 +36,13 @@ async function handleDataApiProxy(req, res) {
 		return res.status(404).json({ error: 'Not found' });
 	}
 
-	const allowedMethods = isWritable ? ['GET', 'POST', 'PUT', 'DELETE'] : ['GET'];
+	const allowedMethods = isWritable ? ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] : ['GET'];
 	if (!allowedMethods.includes(req.method)) {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
-	// POST se hace sobre la coleccion; PUT/DELETE requieren id
+	// POST se hace sobre la coleccion; PUT/PATCH/DELETE requieren id
 	if ((req.method === 'POST' && segments.length !== 1) ||
-		((req.method === 'PUT' || req.method === 'DELETE') && segments.length !== 2)) {
+		((req.method === 'PUT' || req.method === 'PATCH' || req.method === 'DELETE') && segments.length !== 2)) {
 		return res.status(404).json({ error: 'Not found' });
 	}
 

@@ -1,9 +1,14 @@
-.row-form{
-	display: flex;
+.section-title {
+	margin: 16px 5px 4px;
+	font-weight: 600;
+}
+
+.grid-form {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
 	width: 100%;
 }
 
 .col-form{
 	margin: 5px;
-	flex: auto;
 }

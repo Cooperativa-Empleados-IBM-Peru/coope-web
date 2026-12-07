@@ -1,5 +1,6 @@
 <ibm-modal
     [open]="open"
+    size="lg"
     (overlaySelected)="closeModal()">
     <ibm-modal-header (closeSelect)="closeModal()">
     <h1 class="bx--modal-header__heading bx--padding-bottom-0_5">
@@ -7,167 +8,88 @@
     </h1>
     </ibm-modal-header>
     <section class="bx--modal-content" hasForm="true">
-		<div class="row-form">
-			<div class = "col-form">
+
+		<h4 class="section-title">Datos del socio</h4>
+		<div class="grid-form">
+			<div class="col-form" *ngFor="let f of mainFields">
 				<ibm-label class="item-name">
-					Código Empleado
-					<input  [value]="socio.codempleado"
-						(change)="onChangeCodEmp($event)"
-						autocomplete="off" ibmText placeholder="Codigo socio" type="text" />
+					{{f.label}}<span *ngIf="f.required"> *</span>
+					<input [value]="socio[f.key]"
+						(change)="onChangeField(f.key, $event)"
+						[attr.maxlength]="f.maxLength"
+						autocomplete="off" ibmText type="text" />
 				</ibm-label>
 			</div>
-			<div class = "col-form">
+			<div class="col-form">
 				<ibm-label class="item-name">
-					Código País
-					<input  [value]="socio.codpais"
-						(change)="onChangeCodPais($event)"
-						autocomplete="off" ibmText placeholder="Codigo país" type="text" />
-				</ibm-label>
-			</div>
-		</div>
-		<div class="row-form">
-			<div class = "col-form">
-				<ibm-label class="item-name">
-					Email
-					<input [value]="socio.emailempleado"
-							(change)="onChangeEmail($event)"
-							autocomplete="off" ibmText placeholder="Correo Electronico" type="text" />
-				</ibm-label>
-			</div>
-			<div class = "col-form">
-				<ibm-label class="item-name">
-					Email 2
-					<input [value]="socio.emailempleado2"
-							(change)="onChangeEmail2($event)"
-							autocomplete="off" ibmText placeholder="Correo Electronico 2" type="text" />
-				</ibm-label>
-			</div>
-		</div>
-		<div class="row-form">
-			<div class = "col-form">
-				<ibm-label class="item-name">
-					Nombre
-					<input [value]="socio.nombreempleado"
-							(change)="onChangeName($event)"
-							autocomplete="off" ibmText placeholder="Nombre Completo" type="text" />
-				</ibm-label>
-			</div>
-			<div class = "col-form">
-				<ibm-label class="item-name">
-					Compañia
+					Compañía
 					<ibm-radio-group
-						aria-label="radiogroup"
-						(change)="onChangeCompany($event)" *ngIf="socio.company.trim() === 'KYNDRYL'; else Company">
-						<ibm-radio
-							value="IBM"
-							[checked]="false">
-							IBM
-						</ibm-radio>
-						<ibm-radio
-							value="KYNDRYL"
-							[checked]="true">
-							KYNDRYL
-						</ibm-radio>
-					</ibm-radio-group>
-					<ng-template #Company>
-						<ibm-radio-group
-						aria-label="radio"
+						aria-label="Compañía"
 						(change)="onChangeCompany($event)">
-							<ibm-radio
-								value="IBM"
-								[checked]="true">
-								IBM
-							</ibm-radio>
-							<ibm-radio
-								value="KYNDRYL"
-								[checked]="false">
-								KYNDRYL
-							</ibm-radio>
-						</ibm-radio-group>
-					</ng-template>
-
-				</ibm-label>
-			</div>			
-		</div>
-		<div class="row-form">
-			<div class = "col-form">
-				<ibm-label class="item-name">
-					¿Empleado Activo en la compañía?
-							<ibm-radio-group
-							aria-label="radio"
-							(change)="onChangeBlue($event)" *ngIf="socio.inbluepages; else Blue">
-							<ibm-radio
-								value="si"
-								[checked]="true">
-								Activo
-							</ibm-radio>
-							<ibm-radio
-								value="no"
-								[checked]="false">
-								Jubilado
-							</ibm-radio>
-						</ibm-radio-group>
-						<ng-template #Blue>
-							<ibm-radio-group
-							aria-label="radio"
-							(change)="onChangeBlue($event)">
-								<ibm-radio
-									value="si"
-									[checked]="false">
-									Sí
-								</ibm-radio>
-								<ibm-radio
-									value="no"
-									[checked]="true">
-									No
-								</ibm-radio>
-							</ibm-radio-group>
-						</ng-template>
-				</ibm-label>
-			</div>
-			<div class = "col-form">
-				<ibm-label class="item-name">
-					¿Socio actual?
-					<ibm-radio-group
-						aria-label="radiogroup"
-						(change)="onChangeActivo($event)" *ngIf="socio.activo; else Option">
-						<ibm-radio
-							value="si"
-							[checked]="true">
-							Activo
-						</ibm-radio>
-						<ibm-radio
-							value="no"
-							[checked]="false">
-							Ex Socio (Inactivo)
+						<ibm-radio *ngFor="let c of companies"
+							[value]="c"
+							[checked]="socio.company === c">
+							{{c}}
 						</ibm-radio>
 					</ibm-radio-group>
-					<ng-template #Option>
-						<ibm-radio-group
-						aria-label="radiogroup"
-						(change)="onChangeActivo($event)">
-							<ibm-radio
-								value="si"
-								[checked]="false">
-								Sí
-							</ibm-radio>
-							<ibm-radio
-								value="no"
-								[checked]="true">
-								No
-							</ibm-radio>
-						</ibm-radio-group>
-					</ng-template>
 				</ibm-label>
 			</div>
-
 		</div>
+
+		<h4 class="section-title">Estado</h4>
+		<div class="grid-form">
+			<div class="col-form" *ngFor="let flag of flags">
+				<ibm-label class="item-name">
+					{{flag.label}}
+					<ibm-radio-group
+						[attr.aria-label]="flag.label"
+						(change)="onChangeFlag(flag.key, $event)">
+						<ibm-radio value="si" [checked]="socio[flag.key] === true">
+							{{flag.yes}}
+						</ibm-radio>
+						<ibm-radio value="no" [checked]="socio[flag.key] !== true">
+							{{flag.no}}
+						</ibm-radio>
+					</ibm-radio-group>
+				</ibm-label>
+			</div>
+		</div>
+
+		<h4 class="section-title">Datos personales</h4>
+		<div class="grid-form">
+			<div class="col-form" *ngFor="let f of personalFields">
+				<ng-container *ngIf="f.options; else textField">
+					<label class="bx--label" [for]="'socio-' + f.key">{{f.label}}</label>
+					<div class="bx--select">
+						<div class="bx--select-input__wrapper">
+							<select class="bx--select-input" [id]="'socio-' + f.key"
+								(change)="onChangeField(f.key, $event)">
+								<option value="" [selected]="!socio[f.key]">—</option>
+								<option *ngFor="let o of f.options"
+									[value]="o.value"
+									[selected]="socio[f.key] === o.value">{{o.label}}</option>
+							</select>
+						</div>
+					</div>
+				</ng-container>
+				<ng-template #textField>
+					<ibm-label class="item-name">
+						{{f.label}}
+						<input [value]="socio[f.key]"
+							(change)="onChangeField(f.key, $event)"
+							[attr.maxlength]="f.maxLength"
+							autocomplete="off" ibmText type="text" />
+					</ibm-label>
+				</ng-template>
+			</div>
+		</div>
+
     </section>
     <ibm-modal-footer>
         <button type="button" ibmButton="secondary" (click)="closeModal()">
             Cancelar
         </button>
-        <button type="submit" ibmButton="primary" modal-primary-focus (click)="saveSocio(data)" >
+        <button type="submit" ibmButton="primary" modal-primary-focus [disabled]="!isValid()" (click)="saveSocio(data)" >
             Aceptar
         </button>
     </ibm-modal-footer>

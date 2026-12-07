@@ -9,7 +9,7 @@ const backend = require('./backend');
  */
 async function forwardToBackend(req, res, backendPath) {
 	const search = new URL(req.originalUrl, 'http://localhost').search;
-	const hasBody = req.method === 'POST' || req.method === 'PUT';
+	const hasBody = req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH';
 	try {
 		const upstream = await backend.backendFetch(backendPath + search, {
 			method: req.method,

@@ -211,19 +211,19 @@ export class ListasociosComponent implements OnInit, OnDestroy {
 	}
 
  onRowClickIbmer(index: number) {
-	this.loadSocio(this.modelIbmer, index, false);
+	this.loadSocio(this.modelIbmer, index);
  }
 
  onRowClickKyndryl(index: number) {
-	this.loadSocio(this.modelKyndryl, index, false);
+	this.loadSocio(this.modelKyndryl, index);
  }
 
  onRowClickExIbmer(index: number) {
-	this.loadSocio(this.modelExibmer, index, false);
+	this.loadSocio(this.modelExibmer, index);
  }
 
  onRowClickExSocio(index: number) {
-	this.loadSocio(this.modelExSocio, index, true);
+	this.loadSocio(this.modelExSocio, index);
  }
 
  deleteSocio() {
@@ -334,27 +334,18 @@ export class ListasociosComponent implements OnInit, OnDestroy {
 		this.renderPage(tab, 1);
 	}
 
- // Loads the full socio record of the clicked row into this.socioCoope
- private loadSocio(model: TableModel, index: number, inactivo: boolean) {
+ // Loads the full COOPESOCIOS record of the clicked row into this.socioCoope.
+ // It is always read from the table (not from the tab's view): the views only expose a few columns.
+ private loadSocio(model: TableModel, index: number) {
 	const row = model.data[index];
 	if (!row || !row[3] || !row[3].data || !row[3].data.id) {
 		return;
 	}
 	this.id = String(row[3].data.id);
 
-	const request = inactivo
-		? this.db2service.getExSociobyId(this.id.trim())
-		: this.db2service.getSocioById(this.id.trim());
-
-	request.subscribe((resp: any) => {
+	this.db2service.getSocioById(this.id.trim()).subscribe((resp: any) => {
 		if (resp) {
 			this.socioCoope = resp;
-			this.socioCoope.codempleado = this.trimValue(resp.codempleado);
-			this.socioCoope.codpais = this.trimValue(resp.codpais);
-			this.socioCoope.company = this.trimValue(resp.company);
-			this.socioCoope.emailempleado = this.trimValue(resp.emailempleado);
-			this.socioCoope.emailempleado2 = this.trimValue(resp.emailempleado2);
-			this.socioCoope.nombreempleado = this.trimValue(resp.nombreempleado);
 		}
 	});
  }

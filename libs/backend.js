@@ -24,7 +24,7 @@ async function backendFetch(pathAndQuery, options = {}) {
 		throw err;
 	}
 	const method = options.method || 'GET';
-	const hasBody = options.body !== undefined && (method === 'POST' || method === 'PUT');
+	const hasBody = options.body !== undefined && (method === 'POST' || method === 'PUT' || method === 'PATCH');
 	const headers = Object.assign({ 'Accept': 'application/json' }, options.headers);
 	if (hasBody) {
 		headers['Content-Type'] = 'application/json';

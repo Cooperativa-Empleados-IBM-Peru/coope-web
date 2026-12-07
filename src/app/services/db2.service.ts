@@ -319,18 +319,24 @@ export class Db2Service {
 				);
 	}
 
-	updateSocio(id: string, socio: Object):  Observable<any> {
+	// Partial update (PATCH): only the given fields are written, so columns without a UI field
+	// (apepat, apemat, ...) are left untouched in db2.
+	patchSocio(id: string, changes: Object): Observable<any> {
 				const params = new HttpParams();
 
-				const updSocio = JSON.parse(JSON.stringify(socio));
-				updSocio.uuid = updSocio.uuid.trim();
-				updSocio.nombreempleado = updSocio.nombreempleado.trim();
-
-				return this.http.put(endpoint + `coopesocios/${id}`, updSocio , { params, 'headers': this.secureService.httpSecureOptions(),
+				return this.http.patch(endpoint + `coopesocios/${id}`, changes , { params, 'headers': this.secureService.httpSecureOptions(),
 					responseType: 'json'} )
 					.pipe(
 					catchError(this.secureService.handleError)
 				);
+	}
+
+	// The API validates optional string fields as "string" and rejects null, so omit them instead.
+	private removeNulls(obj: any): any {
+		Object.keys(obj).forEach(k => {
+			if (obj[k] === null || obj[k] === undefined) { delete obj[k]; }
+		});
+		return obj;
 	}
 
 	deleteSocio(id: string): Observable<any> {
@@ -346,8 +352,8 @@ export class Db2Service {
 
 	addSocio(socio: Object): Observable<any> {
 			const params = new HttpParams();
-console.log(socio);
-			return this.http.post(endpoint + 'coopesocios', socio , { params, 'headers': this.secureService.httpSecureOptions(),
+			const newSocio = this.removeNulls(JSON.parse(JSON.stringify(socio)));
+			return this.http.post(endpoint + 'coopesocios', newSocio , { params, 'headers': this.secureService.httpSecureOptions(),
 				responseType: 'json'} )
 			.pipe(
 				catchError(this.secureService.handleError)
