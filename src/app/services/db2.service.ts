@@ -309,6 +309,17 @@ export class Db2Service {
 			);
 }
 
+	// Read-only catalogs (V14) used by the socio edit form:
+	// tipodocid, nacionalidad, estadocivil, company
+	getCatalog(name: 'tipodocid' | 'nacionalidad' | 'estadocivil' | 'company'): Observable<any[]> {
+		const params = new HttpParams();
+		return this.http.get<any[]>(endpoint + name, { params, 'headers': this.secureService.httpSecureOptions(),
+			responseType: 'json'} )
+			.pipe(
+				catchError(this.secureService.handleError)
+			);
+	}
+
 	getExsocios(): Observable<any> {
 			const params = new HttpParams();
 
@@ -320,7 +331,7 @@ export class Db2Service {
 	}
 
 	// Partial update (PATCH): only the given fields are written, so columns without a UI field
-	// (apepat, apemat, ...) are left untouched in db2.
+	// (apellidopat, apellidomat, ...) are left untouched in db2.
 	patchSocio(id: string, changes: Object): Observable<any> {
 				const params = new HttpParams();
 

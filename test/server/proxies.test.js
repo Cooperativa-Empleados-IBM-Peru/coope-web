@@ -156,6 +156,19 @@ for (const collection of ['vwsociosibm', 'vwsocioskyndryl', 'vwsociosexempleados
 	});
 }
 
+for (const collection of ['tipodocid', 'nacionalidad', 'estadocivil', 'company']) {
+	test(`dataApi: catalogo de solo lectura (${collection})`, async () => {
+		const res = givenRes();
+		await handleDataApiProxy(givenReq({ splat: [collection], email: 'socio@ibm.com' }), res);
+		assert.equal(res.statusCode, 200);
+		assert.deepEqual(backendCalls().map((c) => c.path), ['/' + collection]);
+
+		const resPost = givenRes();
+		await handleDataApiProxy(givenReq({ method: 'POST', splat: [collection], email: 'admin@ibm.com', body: { a: 1 } }), resPost);
+		assert.equal(resPost.statusCode, 405);
+	});
+}
+
 for (const [method, splat] of [['POST', ['coopesocios']], ['PUT', ['coopesocios', '1']], ['PATCH', ['coopesocios', '1']], ['DELETE', ['coopesocios', '1']]]) {
 	test(`dataApi: socio NO admin no puede ${method} coopesocios`, async () => {
 		const res = givenRes();
