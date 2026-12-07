@@ -23,7 +23,7 @@
 
 <ng-template #overflowMenuItemTemplate let-data="data">
 	<ibm-overflow-menu flip="true">
-		<ibm-overflow-menu-option (click)="openModal(1)">
+		<ibm-overflow-menu-option (click)="openModal(1, data?.id)">
 			Modificar
 		</ibm-overflow-menu-option>
 		<ibm-overflow-menu-option type="danger" (click)="deleteSocio()">

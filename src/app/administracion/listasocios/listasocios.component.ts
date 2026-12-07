@@ -175,11 +175,14 @@ export class ListasociosComponent implements OnInit, OnDestroy {
 
 
 
-	openModal(btn: number) {
+	// btn 1: edit (id = uuid of the row, the full COOPESOCIOS record is read before the modal opens)
+	// btn 2: add
+	openModal(btn: number, id?: string) {
 		switch (btn) {
 			case 1:
 				this.modalText = 'Modificar Información de Socio';
-				break;
+				this.editSocio(id);
+				return;
 			case 2:
 		this.modalText = 'Añadir Socio';
 		this.socioCoope = {
@@ -198,6 +201,25 @@ export class ListasociosComponent implements OnInit, OnDestroy {
 
 				break;
 		}
+		this.createEditModal(btn);
+	}
+
+	// Reads the full record first: opening the modal with whatever the row click loaded could show
+	// a previous socio (or nothing) if the request had not finished or had failed.
+	private editSocio(id?: string) {
+		const uuid = (id || this.id || '').toString().trim();
+		if (!uuid) {
+			return;
+		}
+		this.db2service.getSocioById(uuid).subscribe((resp: any) => {
+			if (resp && resp.uuid) {
+				this.socioCoope = resp;
+				this.createEditModal(1);
+			}
+		});
+	}
+
+	private createEditModal(btn: number) {
 		this.modalService.create({
 			component: EditmodalComponent,
 			inputs: {
@@ -207,7 +229,6 @@ export class ListasociosComponent implements OnInit, OnDestroy {
 				socio: this.socioCoope
 			}
 		});
-
 	}
 
  onRowClickIbmer(index: number) {
