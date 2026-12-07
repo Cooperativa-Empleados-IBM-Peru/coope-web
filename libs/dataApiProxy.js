@@ -11,7 +11,9 @@ const COOPE_DATAAPI_READ_ONLY = new Set([
 	'planpagoscancelados', 'planpagospendientes', 'planpagostotales',
 	'planpagostotalpendientes', 'planpagostotalcancelados',
 	'garantesdetalle', 'certificadosmontos', 'garantizados', 'fra', 'siniestros',
-	'vwsociosibm', 'vwsocioskyndryl', 'vwsociosexempleados'
+	'vwsociosibm', 'vwsocioskyndryl', 'vwsociosexempleados',
+	// Catalogos del formulario de socio (V14)
+	'tipodocid', 'nacionalidad', 'estadocivil', 'company'
 ]);
 const COOPE_DATAAPI_WRITABLE = new Set(['coopesocios']);
 

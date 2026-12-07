@@ -9,13 +9,32 @@ interface SelectOption {
 	label: string;
 }
 
-// One editable text column of COOPESOCIOS. maxLength = column length in db2.
+// Lookup tables (V14). The id is what is stored in COOPESOCIOS; the label is what the user sees.
+type CatalogName = 'tipodocid' | 'nacionalidad' | 'estadocivil' | 'company';
+
+interface Catalog {
+	name: CatalogName;
+	idKey: string;
+	labelKey: string;
+}
+
+const CATALOGS: Catalog[] = [
+	{ name: 'tipodocid', idKey: 'tipodocid', labelKey: 'docid' },
+	{ name: 'nacionalidad', idKey: 'nacionalidadid', labelKey: 'nacionalidad' },
+	{ name: 'estadocivil', idKey: 'estadocivilid', labelKey: 'estadocivil' },
+	{ name: 'company', idKey: 'company', labelKey: 'company' }
+];
+
+// One editable column of COOPESOCIOS. maxLength = column length in db2.
 interface SocioField {
 	key: string;
 	label: string;
 	maxLength: number;
 	required?: boolean;
-	options?: SelectOption[];
+	// Dropdown filled from a lookup table
+	catalog?: CatalogName;
+	// INTEGER column
+	numeric?: boolean;
 }
 
 // One BOOLEAN column of COOPESOCIOS
@@ -29,42 +48,33 @@ interface SocioFlag {
 // Datos de socio (V1 / V7)
 const MAIN_FIELDS: SocioField[] = [
 	{ key: 'codempleado', label: 'Código Empleado', maxLength: 15, required: true },
-	{ key: 'codpais', label: 'Código País', maxLength: 5 },
-	{ key: 'nombreempleado', label: 'Nombre', maxLength: 70, required: true },
-	{ key: 'emailempleado', label: 'Email', maxLength: 70 },
-	{ key: 'emailempleado2', label: 'Email 2', maxLength: 70 }
+	{ key: 'codpais', label: 'Código País', maxLength: 5, required: true },
+	{ key: 'emailempleado', label: 'Email', maxLength: 70, required: true },
+	{ key: 'emailempleado2', label: 'Email 2', maxLength: 70 },
+	{ key: 'nombreempleado', label: 'Nombre Empleado', maxLength: 70, required: true }
 ];
 
-// Datos personales (V11, sincronizados desde AS400)
+// Datos personales (V11, renombrados en V16)
 const PERSONAL_FIELDS: SocioField[] = [
-	{ key: 'tipdid', label: 'Tipo de documento', maxLength: 1 },
-	{ key: 'docide', label: 'Documento de identidad', maxLength: 11 },
-	{ key: 'apepat', label: 'Apellido paterno', maxLength: 20 },
-	{ key: 'apemat', label: 'Apellido materno', maxLength: 20 },
-	{ key: 'nombre', label: 'Nombres', maxLength: 30 },
-	{ key: 'direcc', label: 'Dirección', maxLength: 80 },
-	{ key: 'locali', label: 'Distrito', maxLength: 40 },
-	{ key: 'provin', label: 'Provincia', maxLength: 40 },
-	{ key: 'depart', label: 'Departamento', maxLength: 40 },
-	{ key: 'ncompl', label: 'Nombre completo de ubicación', maxLength: 60 },
-	{ key: 'nombc2', label: 'Correo', maxLength: 50 },
-	{ key: 'telcel', label: 'Celular', maxLength: 9 },
-	{ key: 'nacion', label: 'Nacionalidad', maxLength: 1, options: [
-		{ value: '1', label: 'Peruana' },
-		{ value: '2', label: 'Extranjera' }
-	] },
-	{ key: 'cciuda', label: 'Código de ciudad', maxLength: 6 },
-	{ key: 'nomcon', label: 'Nombre del cónyuge', maxLength: 40 },
-	{ key: 'dnicy', label: 'DNI del cónyuge', maxLength: 8 },
-	{ key: 'estciv', label: 'Estado civil', maxLength: 1, options: [
-		{ value: 'S', label: 'Soltero' },
-		{ value: 'C', label: 'Casado' },
-		{ value: 'D', label: 'Divorciado' },
-		{ value: 'V', label: 'Viudo' }
-	] },
-	{ key: 'cargam', label: 'Cargas familiares', maxLength: 2 },
-	{ key: 'oficio', label: 'Profesión', maxLength: 20 },
-	{ key: 'secto1', label: 'N.º de hijos', maxLength: 2 }
+	{ key: 'tipodocid', label: 'Tipo de documento', maxLength: 1, catalog: 'tipodocid' },
+	{ key: 'docidnro', label: 'Documento de identidad', maxLength: 11 },
+	{ key: 'apellidopat', label: 'Apellido paterno', maxLength: 20 },
+	{ key: 'apellidomat', label: 'Apellido materno', maxLength: 20 },
+	{ key: 'nombres', label: 'Nombres', maxLength: 30 },
+	{ key: 'direccion', label: 'Dirección', maxLength: 80 },
+	{ key: 'distrito', label: 'Distrito', maxLength: 40 },
+	{ key: 'provincia', label: 'Provincia', maxLength: 40 },
+	{ key: 'departamento', label: 'Departamento', maxLength: 40 },
+	{ key: 'ubicacion', label: 'Nombre completo de ubicación', maxLength: 60 },
+	{ key: 'celular', label: 'Celular', maxLength: 9 },
+	{ key: 'nacionalidad', label: 'Nacionalidad', maxLength: 1, catalog: 'nacionalidad' },
+	{ key: 'ciudad', label: 'Código de ciudad', maxLength: 6 },
+	{ key: 'nombreconyuge', label: 'Nombre del cónyuge', maxLength: 40 },
+	{ key: 'dniconyuge', label: 'DNI del cónyuge', maxLength: 8 },
+	{ key: 'estadocivil', label: 'Estado civil', maxLength: 1, catalog: 'estadocivil' },
+	{ key: 'cargafamiliar', label: 'Cargas familiares', maxLength: 4, numeric: true },
+	{ key: 'profesion', label: 'Profesión', maxLength: 40 },
+	{ key: 'nhijos', label: 'N.º de hijos', maxLength: 4, numeric: true }
 ];
 
 const FLAGS: SocioFlag[] = [
@@ -73,7 +83,7 @@ const FLAGS: SocioFlag[] = [
 	{ key: 'isadmin', label: '¿Administrador del portal?', yes: 'Sí', no: 'No' }
 ];
 
-const COMPANIES = ['IBM', 'KYNDRYL'];
+const DEFAULT_COMPANY = 'IBM';
 
 @Component({
 	selector: 'app-editmodal',
@@ -83,9 +93,11 @@ const COMPANIES = ['IBM', 'KYNDRYL'];
 export class EditmodalComponent extends BaseModal {
 
 	readonly mainFields = MAIN_FIELDS;
-	readonly personalFields: SocioField[];
+	readonly personalFields = PERSONAL_FIELDS;
 	readonly flags = FLAGS;
-	readonly companies = COMPANIES;
+
+	// Dropdown / radio options per catalog name, filled from the lookup tables
+	catalogOptions: { [name: string]: SelectOption[] } = {};
 
 	// Snapshot used to send only the modified fields on update
 	private original: any;
@@ -106,7 +118,41 @@ export class EditmodalComponent extends BaseModal {
 		// Work on a copy, so "Cancelar" leaves the caller's object untouched
 		this.socio = this.normalize({ ...this.socio });
 		this.original = { ...this.socio };
-		this.personalFields = PERSONAL_FIELDS.map(f => ({ ...f, options: this.withCurrentValue(f) }));
+		this.refreshOptions();
+		this.loadCatalogs();
+	}
+
+	// Options of a catalog-backed field (the stored id is the value, its description the label)
+	optionsFor(name: CatalogName): SelectOption[] {
+		return this.catalogOptions[name] || [];
+	}
+
+	private loadCatalogs() {
+		CATALOGS.forEach(c => {
+			this.db2Service.getCatalog(c.name).subscribe(
+				(rows: any[]) => {
+					this.catalogOptions[c.name] = (rows || []).map(r => ({
+						value: this.trim(r[c.idKey]),
+						label: this.trim(r[c.labelKey])
+					}));
+					this.refreshOptions();
+				},
+				() => this.refreshOptions()
+			);
+		});
+	}
+
+	// A value already stored in db2 stays selectable even if it is not in the catalog (yet)
+	private refreshOptions() {
+		const current: { [name: string]: string } = { company: this.socio.company };
+		PERSONAL_FIELDS.filter(f => f.catalog).forEach(f => current[f.catalog] = this.socio[f.key]);
+		CATALOGS.forEach(c => {
+			const options = this.catalogOptions[c.name] || [];
+			const value = current[c.name];
+			this.catalogOptions[c.name] = value && !options.some(o => o.value === value)
+				? options.concat({ value, label: value })
+				: options;
+		});
 	}
 
 	get isNew(): boolean {
@@ -126,9 +172,9 @@ export class EditmodalComponent extends BaseModal {
 	}
 
 	isValid(): boolean {
-		return MAIN_FIELDS.concat(PERSONAL_FIELDS)
-			.filter(f => f.required)
-			.every(f => this.trim(this.socio[f.key]) !== '');
+		const fields = MAIN_FIELDS.concat(PERSONAL_FIELDS);
+		return fields.filter(f => f.required).every(f => this.trim(this.socio[f.key]) !== '')
+			&& fields.filter(f => f.numeric).every(f => /^\d*$/.test(this.trim(this.socio[f.key])));
 	}
 
 	saveSocio(btn: number) {
@@ -161,7 +207,7 @@ export class EditmodalComponent extends BaseModal {
 		const changes: any = { fecmodificacion: this.socio.fecmodificacion };
 		this.editableKeys().forEach(k => {
 			const value = this.clean(this.socio[k]);
-			if (value !== this.original[k]) { changes[k] = value; }
+			if (value !== this.original[k]) { changes[k] = this.toDbValue(k, value); }
 		});
 		return changes;
 	}
@@ -175,7 +221,7 @@ export class EditmodalComponent extends BaseModal {
 		this.editableKeys().forEach(k => {
 			const value = this.clean(this.socio[k]);
 			const isPersonal = PERSONAL_FIELDS.some(f => f.key === k);
-			if (!(isPersonal && value === '')) { socio[k] = value; }
+			if (!(isPersonal && value === '')) { socio[k] = this.toDbValue(k, value); }
 		});
 		return socio;
 	}
@@ -190,21 +236,17 @@ export class EditmodalComponent extends BaseModal {
 	private normalize(socio: any): any {
 		MAIN_FIELDS.concat(PERSONAL_FIELDS).forEach(f => socio[f.key] = this.trim(socio[f.key]));
 		FLAGS.forEach(f => socio[f.key] = this.toBoolean(socio[f.key]));
-		socio.company = this.trim(socio.company) || 'IBM';
+		socio.company = this.trim(socio.company) || DEFAULT_COMPANY;
 		socio.uuid = this.trim(socio.uuid);
 		return socio;
 	}
 
-	// Keeps a value already stored in db2 selectable even if it is not in the known catalog
-	private withCurrentValue(field: SocioField): SelectOption[] {
-		if (!field.options) {
-			return undefined;
+	// INTEGER columns are sent as numbers (null when cleared); everything else as typed
+	private toDbValue(key: string, value: any): any {
+		if (PERSONAL_FIELDS.some(f => f.key === key && f.numeric)) {
+			return value === '' ? null : Number(value);
 		}
-		const current = this.socio[field.key];
-		if (current && !field.options.some(o => o.value === current)) {
-			return field.options.concat({ value: current, label: current });
-		}
-		return field.options;
+		return value;
 	}
 
 	private clean(value: any): any {

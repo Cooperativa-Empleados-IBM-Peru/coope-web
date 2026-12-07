@@ -26,10 +26,10 @@
 					<ibm-radio-group
 						aria-label="Compañía"
 						(change)="onChangeCompany($event)">
-						<ibm-radio *ngFor="let c of companies"
-							[value]="c"
-							[checked]="socio.company === c">
-							{{c}}
+						<ibm-radio *ngFor="let c of optionsFor('company')"
+							[value]="c.value"
+							[checked]="socio.company === c.value">
+							{{c.label}}
 						</ibm-radio>
 					</ibm-radio-group>
 				</ibm-label>
@@ -58,14 +58,14 @@
 		<h4 class="section-title">Datos personales</h4>
 		<div class="grid-form">
 			<div class="col-form" *ngFor="let f of personalFields">
-				<ng-container *ngIf="f.options; else textField">
+				<ng-container *ngIf="f.catalog; else textField">
 					<label class="bx--label" [for]="'socio-' + f.key">{{f.label}}</label>
 					<div class="bx--select">
 						<div class="bx--select-input__wrapper">
 							<select class="bx--select-input" [id]="'socio-' + f.key"
 								(change)="onChangeField(f.key, $event)">
 								<option value="" [selected]="!socio[f.key]">—</option>
-								<option *ngFor="let o of f.options"
+								<option *ngFor="let o of optionsFor(f.catalog)"
 									[value]="o.value"
 									[selected]="socio[f.key] === o.value">{{o.label}}</option>
 							</select>
