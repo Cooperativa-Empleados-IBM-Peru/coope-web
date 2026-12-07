@@ -316,7 +316,7 @@ export class Db2Service {
 		return this.http.get<any[]>(endpoint + name, { params, 'headers': this.secureService.httpSecureOptions(),
 			responseType: 'json'} )
 			.pipe(
-				catchError(this.secureService.handleError)
+				catchError<any[], Observable<any[]>>(this.secureService.handleError)
 			);
 	}
 
