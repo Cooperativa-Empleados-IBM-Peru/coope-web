@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM registry.access.redhat.com/ubi10/nodejs-24:10.3 AS build
+FROM registry.access.redhat.com/ubi10/nodejs-22:10.3 AS build
 
 # Establecer el directorio de trabajo (propiedad del usuario 1001 en la imagen base)
 WORKDIR /opt/app-root/src
@@ -19,7 +19,7 @@ COPY --chown=1001:0 . .
 RUN npm run build:prod
 
 # Stage 2: Dependencias de producción del servidor Express
-FROM registry.access.redhat.com/ubi10/nodejs-24:10.3 AS deps
+FROM registry.access.redhat.com/ubi10/nodejs-22:10.3 AS deps
 
 WORKDIR /opt/app-root/src
 
